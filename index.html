@@ -94,19 +94,20 @@
       position: relative;
     }
 
-    /* ちぎり絵（破れた紙）風の共通マスク */
+    /* 上品な和紙・カード風の破れ目（下辺のみ） */
     .torn-bottom {
-      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,0 H600 V78 L572,66 L544,88 L512,70 L480,92 L446,68 L412,86 L376,64 L340,90 L304,67 L268,87 L232,63 L194,92 L158,69 L122,86 L86,65 L48,89 L18,71 L0,82 Z'/%3E%3C/svg%3E");
-      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,0 H600 V78 L572,66 L544,88 L512,70 L480,92 L446,68 L412,86 L376,64 L340,90 L304,67 L268,87 L232,63 L194,92 L158,69 L122,86 L86,65 L48,89 L18,71 L0,82 Z'/%3E%3C/svg%3E");
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 90' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,0 H600 V52 Q565,64 530,48 T455,54 T375,45 T295,58 T215,46 T135,55 T60,47 L0,56 Z'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 90' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,0 H600 V52 Q565,64 530,48 T455,54 T375,45 T295,58 T215,46 T135,55 T60,47 L0,56 Z'/%3E%3C/svg%3E");
       -webkit-mask-size: 100% 100%;
       mask-size: 100% 100%;
       -webkit-mask-repeat: no-repeat;
       mask-repeat: no-repeat;
     }
 
+    /* 上下ともに浅く自然な破れ目 */
     .torn-both {
-      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 240' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,26 L28,14 L60,34 L94,12 L130,30 L166,10 L202,32 L238,14 L274,35 L312,11 L348,31 L384,13 L420,34 L456,12 L494,30 L532,14 L568,32 L600,18 V212 L570,224 L538,202 L504,226 L468,204 L432,225 L396,200 L358,224 L322,203 L286,226 L248,202 L212,225 L176,201 L138,224 L102,204 L66,226 L30,206 L0,218 Z'/%3E%3C/svg%3E");
-      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 240' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,26 L28,14 L60,34 L94,12 L130,30 L166,10 L202,32 L238,14 L274,35 L312,11 L348,31 L384,13 L420,34 L456,12 L494,30 L532,14 L568,32 L600,18 V212 L570,224 L538,202 L504,226 L468,204 L432,225 L396,200 L358,224 L322,203 L286,226 L248,202 L212,225 L176,201 L138,224 L102,204 L66,226 L30,206 L0,218 Z'/%3E%3C/svg%3E");
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 260' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,22 Q45,10 95,24 T195,16 T295,26 T395,14 T495,24 T600,16 V236 Q550,248 500,232 T395,242 T290,230 T185,244 T85,232 L0,240 Z'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 260' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,22 Q45,10 95,24 T195,16 T295,26 T395,14 T495,24 T600,16 V236 Q550,248 500,232 T395,242 T290,230 T185,244 T85,232 L0,240 Z'/%3E%3C/svg%3E");
       -webkit-mask-size: 100% 100%;
       mask-size: 100% 100%;
       -webkit-mask-repeat: no-repeat;
