@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Wedding Party | Kyosuke &amp; Aya</title>
 
+  <link rel="preload" as="image" href="photo1.jpg">
+
   <script>
   (function () {
     function uri(svg) {
@@ -16,12 +18,12 @@
         + '<rect width="160" height="160" rx="28" fill="' + bg + '"/>'
         + '<circle cx="42" cy="40" r="22" fill="#2e2a28"/>'
         + '<circle cx="118" cy="40" r="22" fill="#2e2a28"/>'
-        + '<circle cx="80" cy="88" r="46" fill="#ffffff" stroke="#d5c6b0" stroke-width="3"/>'
+        + '<circle cx="80" cy="88" r="46" fill="#ffffff" stroke="#7d111a" stroke-width="3"/>'
         + '<ellipse cx="60" cy="84" rx="11" ry="15" fill="#2e2a28" transform="rotate(-15 60 84)"/>'
         + '<ellipse cx="100" cy="84" rx="11" ry="15" fill="#2e2a28" transform="rotate(15 100 84)"/>'
         + '<circle cx="62" cy="82" r="4.5" fill="#fff"/><circle cx="98" cy="82" r="4.5" fill="#fff"/>'
         + '<ellipse cx="80" cy="98" rx="6" ry="4" fill="#2e2a28"/>'
-        + '<text x="80" y="148" text-anchor="middle" font-size="14" fill="#5c4b3b" font-family="sans-serif">' + label + '</text>'
+        + '<text x="80" y="148" text-anchor="middle" font-size="14" fill="#7d111a" font-family="sans-serif">' + label + '</text>'
         + '</svg>'
       );
     }
@@ -29,20 +31,19 @@
       return uri(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '">'
         + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-        + '<stop offset="0" stop-color="#f7f3eb"/><stop offset="1" stop-color="#d8c7ae"/>'
+        + '<stop offset="0" stop-color="#f6f1ea"/><stop offset="1" stop-color="#d8c3be"/>'
         + '</linearGradient></defs>'
         + '<rect width="' + w + '" height="' + h + '" fill="url(#g)"/>'
-        + '<text x="' + (w / 2) + '" y="' + (h / 2) + '" text-anchor="middle" font-family="Georgia, serif" font-size="36" letter-spacing="6" fill="#8b7355">' + label + '</text>'
+        + '<text x="' + (w / 2) + '" y="' + (h / 2) + '" text-anchor="middle" font-family="Georgia, serif" font-size="36" letter-spacing="6" fill="#7d111a">' + label + '</text>'
         + '</svg>'
       );
     }
     window.PANDA_FB = {
-      groom: pandaBadge('GROOM', '#f7f3eb'),
-      bride: pandaBadge('BRIDE', '#fdf4f5'),
-      sasa: pandaBadge('SASA', '#eef5ea'),
-      beer: pandaBadge('BEER', '#fff8e6'),
-      nikuman: pandaBadge('NIKUMAN', '#f6f2ec'),
-      child: pandaBadge('KIDS', '#eaf2f8')
+      groom: pandaBadge('GROOM', '#f6f1ea'),
+      bride: pandaBadge('BRIDE', '#f9ecec'),
+      sasa: pandaBadge('SASA', '#eef3ec'),
+      beer: pandaBadge('BEER', '#f7f1e6'),
+      nikuman: pandaBadge('NIKUMAN', '#f6f1ea')
     };
     window.PHOTO_FB = {
       card: photoPlaceholder(900, 700, 'INVITATION'),
@@ -71,13 +72,15 @@
 
   <style>
     :root {
-      --bg-color: #c4b198;
-      --card-bg: #ffffff;
-      --text-main: #3d3b3a;
-      --text-sub: #7a7672;
-      --gold-accent: #b89b58;
-      --gold-pale: #f7f3eb;
-      --border-color: #eae5dc;
+      --bg-color: #344656;
+      --card-bg: #f6f1ea;
+      --accent-crimson: #7d111a;
+      --accent-crimson-dark: #5e0b12;
+      --text-main: #7d111a;
+      --text-sub: #5c4646;
+      --gold-accent: #7d111a;
+      --gold-pale: #efe7dc;
+      --border-color: #dfd3c3;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -105,10 +108,10 @@
       mask-repeat: no-repeat;
     }
 
-    /* 上品な和紙・カード風の破れ目（間の写真用） */
+    /* 浅めのちぎり絵風（上下のえぐれを抑えたギザギザ） */
     .torn-both {
-      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 260' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,22 Q45,10 95,24 T195,16 T295,26 T395,14 T495,24 T600,16 V236 Q550,248 500,232 T395,242 T290,230 T185,244 T85,232 L0,240 Z'/%3E%3C/svg%3E");
-      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 260' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,22 Q45,10 95,24 T195,16 T295,26 T395,14 T495,24 T600,16 V236 Q550,248 500,232 T395,242 T290,230 T185,244 T85,232 L0,240 Z'/%3E%3C/svg%3E");
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 320' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,18 L34,10 L68,22 L106,12 L144,24 L184,11 L224,23 L266,13 L308,24 L350,12 L392,22 L434,11 L476,23 L518,12 L558,22 L600,15 L600,302 L562,310 L522,298 L482,311 L440,299 L398,310 L356,298 L314,311 L272,299 L230,310 L188,298 L146,311 L104,299 L64,310 L28,299 L0,305 Z'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 320' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,18 L34,10 L68,22 L106,12 L144,24 L184,11 L224,23 L266,13 L308,24 L350,12 L392,22 L434,11 L476,23 L518,12 L558,22 L600,15 L600,302 L562,310 L522,298 L482,311 L440,299 L398,310 L356,298 L314,311 L272,299 L230,310 L188,298 L146,311 L104,299 L64,310 L28,299 L0,305 Z'/%3E%3C/svg%3E");
       -webkit-mask-size: 100% 100%;
       mask-size: 100% 100%;
       -webkit-mask-repeat: no-repeat;
@@ -120,8 +123,8 @@
       position: fixed;
       inset: 0;
       z-index: 99999;
-      background-color: #f7f3eb;
-      background-image: radial-gradient(circle at center, #ffffff 0%, #f7f3eb 100%);
+      background-color: var(--bg-color);
+      background-image: radial-gradient(circle at center, #465a6b 0%, #2a3946 100%);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -149,7 +152,7 @@
       width: 105px;
       height: auto;
       z-index: 2;
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.12));
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.22));
       animation: pandaBob 2.4s ease-in-out infinite;
     }
     .opening-panda.left {
@@ -172,17 +175,17 @@
       position: relative;
       z-index: 3;
       overflow: hidden;
-      background: #ffffff;
-      border: 2px solid var(--gold-accent);
+      background: var(--card-bg);
+      border: 2px solid var(--accent-crimson);
       border-radius: 16px;
       padding: 36px 22px 30px;
-      box-shadow: 0 18px 40px rgba(184, 155, 88, 0.22);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
     }
     .invitation-card-box::before {
       content: '';
       position: absolute;
       inset: 6px;
-      border: 1px solid rgba(184, 155, 88, 0.45);
+      border: 1px solid rgba(125, 17, 26, 0.45);
       border-radius: 11px;
       pointer-events: none;
       z-index: 2;
@@ -194,20 +197,20 @@
       height: 100%;
       object-fit: cover;
       object-position: center 25%;
-      opacity: 0.45;
+      opacity: 0.42;
       z-index: 0;
     }
     .card-bg-photo.torn-photo {
-      opacity: 0.35;
-      filter: grayscale(100%) contrast(1.05);
+      opacity: 0.45;
+      filter: grayscale(100%) contrast(1.08);
     }
     .card-bg-veil {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(255, 255, 255, 0.45) 0%,
-        rgba(247, 243, 235, 0.80) 100%
+        rgba(246, 241, 234, 0.45) 0%,
+        rgba(246, 241, 234, 0.82) 100%
       );
       z-index: 1;
     }
@@ -220,14 +223,14 @@
     .card-en-sub {
       font-family: 'Alex Brush', cursive;
       font-size: 1.9rem;
-      color: var(--gold-accent);
+      color: var(--accent-crimson);
       line-height: 1.1;
       margin-bottom: 6px;
     }
     .card-main-msg {
       font-size: 1.15rem;
       font-weight: 600;
-      color: var(--text-main);
+      color: var(--accent-crimson);
       letter-spacing: 0.14em;
       margin-bottom: 10px;
     }
@@ -243,15 +246,15 @@
       z-index: 5;
       display: inline-block;
       padding: 13px 34px;
-      background: linear-gradient(135deg, #c7a964 0%, #a88741 100%);
-      color: #fff;
+      background: linear-gradient(135deg, #8c1922 0%, #7d111a 100%);
+      color: var(--card-bg);
       font-family: 'Shippori Mincho', serif;
       font-size: 0.9rem;
       letter-spacing: 0.18em;
       border: none;
       border-radius: 30px;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(184, 155, 88, 0.35);
+      box-shadow: 0 6px 18px rgba(125, 17, 26, 0.35);
     }
 
     /* スロットモーダル */
@@ -259,7 +262,7 @@
       position: fixed;
       inset: 0;
       z-index: 100000;
-      background: rgba(35, 32, 30, 0.78);
+      background: rgba(34, 44, 53, 0.82);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -273,30 +276,30 @@
       visibility: visible;
     }
     .slot-box {
-      background: #ffffff;
-      border: 2px solid var(--gold-accent);
+      background: var(--card-bg);
+      border: 2px solid var(--accent-crimson);
       border-radius: 20px;
       width: 100%;
       max-width: 400px;
       padding: 24px 16px 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
       text-align: center;
     }
     .slot-thanks {
       font-size: 0.82rem;
-      color: var(--gold-accent);
+      color: var(--accent-crimson);
       font-weight: 600;
       margin-bottom: 2px;
     }
     .slot-title {
       font-size: 1.12rem;
       font-weight: 600;
-      color: var(--text-main);
+      color: var(--accent-crimson);
       margin-bottom: 14px;
     }
     .slot-machine-frame {
       background: var(--gold-pale);
-      border: 2px solid var(--gold-accent);
+      border: 2px solid var(--accent-crimson);
       border-radius: 14px;
       padding: 12px 10px;
       margin-bottom: 14px;
@@ -322,9 +325,9 @@
       padding: 6px;
     }
     .reel-window.win-glow {
-      border: 2px solid #e0a836;
-      background: #fffdf5;
-      box-shadow: 0 0 15px rgba(224, 168, 54, 0.5);
+      border: 2px solid var(--accent-crimson);
+      background: #fff9f8;
+      box-shadow: 0 0 15px rgba(125, 17, 26, 0.35);
     }
     .reel-window img {
       width: 78px;
@@ -337,14 +340,14 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: 0.9rem;
       font-weight: 600;
-      background: #d9534f;
-      color: #fff;
+      background: var(--accent-crimson);
+      color: var(--card-bg);
       border: none;
       border-radius: 8px;
       cursor: pointer;
     }
     .reel-stop-btn:disabled {
-      background: #ccc6be;
+      background: #c8bdb8;
       cursor: not-allowed;
       opacity: 0.65;
     }
@@ -360,8 +363,8 @@
       font-family: 'Shippori Mincho', serif;
       font-size: 0.92rem;
       font-weight: 600;
-      background: linear-gradient(135deg, #d4b26a 0%, #a88741 100%);
-      color: #fff;
+      background: linear-gradient(135deg, #8c1922 0%, #7d111a 100%);
+      color: var(--card-bg);
       border: none;
       border-radius: 30px;
       cursor: pointer;
@@ -372,14 +375,14 @@
       margin-top: 6px;
       font-size: 0.88rem;
       font-weight: 600;
-      color: #b57d24;
+      color: var(--accent-crimson);
       line-height: 1.6;
     }
     .slot-close-btn {
       margin-top: 4px;
       background: none;
-      border: 1px solid var(--border-color);
-      color: var(--text-sub);
+      border: 1px solid var(--accent-crimson);
+      color: var(--accent-crimson);
       padding: 7px 22px;
       border-radius: 20px;
       font-size: 0.76rem;
@@ -390,23 +393,25 @@
     .wrapper {
       max-width: 480px;
       margin: 0 auto;
-      background: #fff;
-      box-shadow: 0 0 35px rgba(0,0,0,0.03);
+      background: var(--card-bg);
+      box-shadow: 0 0 35px rgba(0,0,0,0.14);
       position: relative;
     }
+
+    /* 固定パンダキャラ（移動なし・タップでジャンプ） */
     .roaming-char {
       position: fixed;
       height: auto;
       z-index: 9999;
       pointer-events: auto;
       cursor: pointer;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.28));
       opacity: 0;
+      transition: opacity 0.4s ease;
     }
     .roaming-char.active { opacity: 1; }
-    #roaming-child { bottom: 20px; left: 15px; width: 72px; }
-    #roaming-groom { bottom: 35px; left: 110px; width: 68px; }
-    #roaming-bride { bottom: 25px; left: 200px; width: 72px; }
+    #roaming-groom { bottom: 20px; left: 15px; width: 68px; }
+    #roaming-bride { bottom: 20px; right: 15px; width: 72px; }
 
     .roaming-char.jump { animation: charJump 0.5s ease; }
     @keyframes charJump {
@@ -421,7 +426,7 @@
       height: 90vh;
       max-height: 640px;
       overflow: hidden;
-      background: #ffffff;
+      background: var(--accent-crimson);
     }
     .hero-swiper { width: 100%; height: 100%; }
     .hero-swiper .swiper-slide img {
@@ -433,20 +438,20 @@
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.45) 100%);
+      background: linear-gradient(to bottom, rgba(52, 70, 86, 0.16) 0%, rgba(125, 17, 26, 0.72) 100%);
       z-index: 10;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
       padding-bottom: 54px;
-      color: #fff;
+      color: var(--card-bg);
       pointer-events: none;
     }
     .hero-sub {
       font-family: 'Alex Brush', cursive;
       font-size: 2.4rem;
-      color: #f7f3eb;
+      color: var(--card-bg);
       line-height: 1;
       margin-bottom: 8px;
     }
@@ -469,7 +474,7 @@
       margin: 0 0 60px;
       border: none;
       background: transparent;
-      filter: drop-shadow(0 4px 10px rgba(70, 58, 48, 0.08));
+      filter: drop-shadow(0 4px 10px rgba(125, 17, 26, 0.14));
     }
     .between-swiper {
       width: 100%;
@@ -487,7 +492,7 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.9rem;
       letter-spacing: 0.18em;
-      color: var(--gold-accent);
+      color: var(--accent-crimson);
       margin-bottom: 6px;
       font-weight: 400;
     }
@@ -507,7 +512,7 @@
       transform: translateX(-50%);
       width: 24px;
       height: 1px;
-      background: var(--gold-accent);
+      background: var(--accent-crimson);
     }
 
     .profile-container {
@@ -523,27 +528,38 @@
       margin: 0 auto 14px;
       border-radius: 50%;
       overflow: hidden;
-      border: 2px solid var(--gold-accent);
+      border: 2px solid var(--accent-crimson);
       padding: 3px;
-      background: #fff;
+      background: #ffffff;
     }
     .avatar-wrap img {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
+      object-position: center 20%;
+    }
+    .avatar-wrap img.avatar-groom {
+      transform: scale(0.92);
+      transform-origin: 55% 28%;
+      object-position: 55% 22%;
+    }
+    .avatar-wrap img.avatar-bride {
+      transform: scale(1.04);
+      transform-origin: 45% 25%;
+      object-position: 45% 20%;
     }
     .profile-role {
       font-family: 'Cormorant Garamond', serif;
       font-size: 0.85rem;
-      color: var(--gold-accent);
+      color: var(--accent-crimson);
       letter-spacing: 0.15em;
       font-weight: 600;
     }
     .profile-name {
       font-size: 0.98rem;
       font-weight: 600;
-      color: var(--text-main);
+      color: var(--accent-crimson);
     }
     .profile-en-name {
       font-family: 'Cormorant Garamond', serif;
@@ -559,12 +575,27 @@
       max-width: 340px;
     }
 
+    /* ボルドー帯（参考画像の赤セクション感） */
+    .crimson-band {
+      background: var(--accent-crimson);
+      color: var(--card-bg);
+      padding: 46px 24px;
+      margin: 0 0 60px;
+    }
+    .crimson-band .section-en-title,
+    .crimson-band .section-jp-sub {
+      color: var(--card-bg);
+    }
+    .crimson-band .section-jp-sub::after {
+      background: var(--card-bg);
+    }
+
     .countdown-card {
-      background: var(--gold-pale);
+      background: var(--card-bg);
       border-radius: 12px;
-      padding: 28px 16px;
-      margin: 10px 0;
-      border: 1px solid var(--border-color);
+      padding: 24px 14px;
+      margin: 10px 0 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
     .countdown-grid {
       display: grid;
@@ -577,10 +608,11 @@
       font-size: 1.85rem;
       line-height: 1;
       font-weight: 600;
+      color: var(--accent-crimson);
     }
     .cd-lbl {
       font-size: 0.65rem;
-      color: var(--gold-accent);
+      color: var(--text-sub);
       margin-top: 4px;
       font-weight: 600;
     }
@@ -594,33 +626,34 @@
     }
     .info-row { display: flex; margin-bottom: 18px; line-height: 1.8; font-size: 0.88rem; }
     .info-row:last-child { margin-bottom: 0; }
-    .info-dt { width: 72px; font-weight: 600; color: var(--gold-accent); flex-shrink: 0; }
-    .info-dd { flex: 1; }
+    .info-dt { width: 72px; font-weight: 600; color: var(--accent-crimson); flex-shrink: 0; }
+    .info-dd { flex: 1; color: var(--text-sub); }
+    .info-dd strong { color: var(--accent-crimson); }
 
     .map-box {
       width: 100%;
       height: 230px;
       border-radius: 10px;
       overflow: hidden;
-      border: 1px solid var(--border-color);
+      border: 2px solid var(--accent-crimson);
       margin-bottom: 16px;
     }
     .btn-secondary {
       display: inline-block;
       padding: 11px 26px;
       font-size: 0.82rem;
-      color: var(--gold-accent);
-      border: 1px solid var(--gold-accent);
+      color: var(--card-bg);
+      background: var(--accent-crimson);
+      border: 1px solid var(--accent-crimson);
       border-radius: 30px;
       text-decoration: none;
-      background: #fff;
     }
 
     .form-container {
-      background: #fff;
+      background: #ffffff;
       padding: 36px 20px;
       border-radius: 16px;
-      border: 1px solid var(--border-color);
+      border: 1.5px solid var(--accent-crimson);
       text-align: left;
     }
     .form-group { margin-bottom: 24px; }
@@ -628,13 +661,14 @@
       display: block;
       font-size: 0.85rem;
       font-weight: 600;
+      color: var(--accent-crimson);
       margin-bottom: 10px;
     }
     .required-tag {
       font-size: 0.65rem;
-      color: #d17878;
+      color: var(--accent-crimson);
       margin-left: 6px;
-      border: 1px solid #d17878;
+      border: 1px solid var(--accent-crimson);
       padding: 1px 4px;
       border-radius: 3px;
     }
@@ -646,8 +680,8 @@
       border-radius: 6px;
       font-family: inherit;
       font-size: 0.92rem;
-      background: var(--gold-pale);
-      color: var(--text-main);
+      background: var(--card-bg);
+      color: var(--text-sub);
     }
     textarea { min-height: 85px; resize: vertical; }
 
@@ -664,20 +698,21 @@
       padding: 13px 10px;
       border: 1px solid var(--border-color);
       border-radius: 6px;
-      background: var(--gold-pale);
+      background: var(--card-bg);
+      color: var(--text-sub);
       cursor: pointer;
       font-size: 0.9rem;
     }
     .radio-group input[type="radio"]:checked + .radio-chip {
-      background: #efe6d4;
-      border-color: var(--gold-accent);
-      color: var(--gold-accent);
+      background: var(--accent-crimson);
+      border-color: var(--accent-crimson);
+      color: var(--card-bg);
       font-weight: 600;
     }
 
     .guest-wrap {
-      background: var(--gold-pale);
-      border: 1px dashed var(--gold-accent);
+      background: var(--card-bg);
+      border: 1px dashed var(--accent-crimson);
       border-radius: 8px;
       padding: 16px;
       margin-top: 14px;
@@ -691,8 +726,8 @@
       font-family: 'Shippori Mincho', serif;
       font-size: 0.95rem;
       letter-spacing: 0.18em;
-      background: linear-gradient(135deg, #c7a964 0%, #a88741 100%);
-      color: #fff;
+      background: linear-gradient(135deg, #8c1922 0%, #7d111a 100%);
+      color: var(--card-bg);
       border: none;
       border-radius: 35px;
       cursor: pointer;
@@ -704,6 +739,7 @@
       font-size: 0.85rem;
       line-height: 1.7;
       text-align: center;
+      color: var(--accent-crimson);
     }
   </style>
 </head>
@@ -715,7 +751,7 @@
       <img class="opening-panda right" src="panda_bride.png" alt="新婦パンダ" onerror="pandaFallback(this,'bride')">
 
       <div class="invitation-card-box">
-        <img class="card-bg-photo torn-photo" src="photo1.jpg" alt="" onerror="photoFallback(this,'card')">
+        <img class="card-bg-photo torn-photo" src="photo1.jpg" alt="" decoding="sync" fetchpriority="high" onerror="photoFallback(this,'card')">
         <div class="card-bg-veil"></div>
 
         <div class="card-en-sub">Wedding Invitation</div>
@@ -756,7 +792,6 @@
     </div>
   </div>
 
-  <img id="roaming-child" class="roaming-char" src="child.png" alt="お子様キャラクター" onerror="pandaFallback(this,'child')">
   <img id="roaming-groom" class="roaming-char" src="panda_groom.png" alt="新郎パンダ" onerror="pandaFallback(this,'groom')">
   <img id="roaming-bride" class="roaming-char" src="panda_bride.png" alt="新婦パンダ" onerror="pandaFallback(this,'bride')">
 
@@ -781,7 +816,7 @@
       <div class="section-en-title">Invitation</div>
       <div class="section-jp-sub">ごあいさつ</div>
 
-      <p style="font-size: 0.88rem; line-height: 2.3; margin: 20px 0 30px;">
+      <p style="font-size: 0.88rem; line-height: 2.3; margin: 20px 0 30px; color: var(--text-sub);">
         この度 私たちは夫婦となりました<br>
         せっかくなら これまでお世話になった皆さまへ<br>
         私たちらしい形で感謝を伝えたい<br>
@@ -800,7 +835,7 @@
       <div class="profile-container">
         <div class="profile-item">
           <div class="avatar-wrap">
-            <img src="groom.jpg" alt="新郎 遠藤 恭祐" onerror="this.onerror=null;this.src='photo2.jpg';">
+            <img src="groom.jpg" class="avatar-groom" alt="新郎 遠藤 恭祐" onerror="this.onerror=null;this.src='photo2.jpg';">
           </div>
           <div class="profile-role">GROOM</div>
           <div class="profile-name">遠藤 恭祐</div>
@@ -808,7 +843,7 @@
         </div>
         <div class="profile-item">
           <div class="avatar-wrap">
-            <img src="bride.jpg" alt="新婦 遠藤 彩" onerror="this.onerror=null;this.src='photo3.jpg';">
+            <img src="bride.jpg" class="avatar-bride" alt="新婦 遠藤 彩" onerror="this.onerror=null;this.src='photo3.jpg';">
           </div>
           <div class="profile-role">BRIDE</div>
           <div class="profile-name">遠藤 彩</div>
@@ -831,7 +866,7 @@
       </div>
     </div>
 
-    <section class="section-wrap" style="padding-top: 0;">
+    <section class="crimson-band">
       <div class="section-en-title">Countdown</div>
       <div class="section-jp-sub">当日まで</div>
 
@@ -875,7 +910,7 @@
           <div class="info-dt">日時</div>
           <div class="info-dd">
             2026年2月20日（土）13:00〜<br>
-            <span style="font-size: 0.8rem; color: var(--gold-accent); font-weight: 600;">※お店貸切</span>
+            <span style="font-size: 0.8rem; color: var(--accent-crimson); font-weight: 600;">※お店貸切</span>
           </div>
         </div>
         <div class="info-row">
@@ -1081,34 +1116,15 @@
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
-    function setupRoamingCharacter(elementId, intervalMs, flipOnRight) {
-      const el = document.getElementById(elementId);
+    ['roaming-groom', 'roaming-bride'].forEach((id) => {
+      const el = document.getElementById(id);
       if (!el) return;
-      let posX = parseFloat(getComputedStyle(el).left) || 10;
-
-      function move() {
-        const screenW = Math.max(window.innerWidth - 85, 50);
-        const targetX = Math.random() * screenW;
-        const targetY = 15 + Math.random() * 120;
-        const goingRight = targetX > posX;
-        el.style.transform = flipOnRight ? (goingRight ? 'scaleX(-1)' : 'scaleX(1)') : (goingRight ? 'scaleX(1)' : 'scaleX(-1)');
-        const durationSec = (intervalMs - 400) / 1000;
-        el.style.transition = `left ${durationSec}s ease, bottom ${durationSec}s ease, opacity 0.6s ease`;
-        el.style.left = targetX + 'px';
-        el.style.bottom = targetY + 'px';
-        posX = targetX;
-      }
-      setTimeout(move, 300);
-      setInterval(move, intervalMs);
       el.addEventListener('click', () => {
         el.classList.remove('jump');
         void el.offsetWidth;
         el.classList.add('jump');
       });
-    }
-    setupRoamingCharacter('roaming-child', 4500, true);
-    setupRoamingCharacter('roaming-groom', 5300, true);
-    setupRoamingCharacter('roaming-bride', 6100, false);
+    });
 
     const allPandas = ['panda_groom.png', 'panda_bride.png', 'panda_sasa.png', 'panda_beer.png', 'panda_nikuman.png'];
     const kindByFile = {
