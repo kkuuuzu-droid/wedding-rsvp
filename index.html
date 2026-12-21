@@ -46,6 +46,7 @@
     };
     window.PHOTO_FB = {
       card: photoPlaceholder(900, 700, 'INVITATION'),
+      hero: photoPlaceholder(960, 1280, 'WEDDING'),
       between1: photoPlaceholder(960, 720, 'PHOTO 04'),
       between2: photoPlaceholder(960, 720, 'PHOTO 05')
     };
@@ -94,7 +95,17 @@
       position: relative;
     }
 
-    /* 上下ともに浅く自然な破れ目 */
+    /* スライド写真の下辺だけ浅くゆらぐマスク */
+    .hero-mask-bottom {
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 80' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,0 H600 V58 Q520,76 440,62 T280,68 T120,58 Q60,72 0,60 Z'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 80' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,0 H600 V58 Q520,76 440,62 T280,68 T120,58 Q60,72 0,60 Z'/%3E%3C/svg%3E");
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+    }
+
+    /* 上品な和紙・カード風の破れ目（間の写真用） */
     .torn-both {
       -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 260' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,22 Q45,10 95,24 T195,16 T295,26 T395,14 T495,24 T600,16 V236 Q550,248 500,232 T395,242 T290,230 T185,244 T85,232 L0,240 Z'/%3E%3C/svg%3E");
       mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 260' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,22 Q45,10 95,24 T195,16 T295,26 T395,14 T495,24 T600,16 V236 Q550,248 500,232 T395,242 T290,230 T185,244 T85,232 L0,240 Z'/%3E%3C/svg%3E");
@@ -410,6 +421,7 @@
       height: 90vh;
       max-height: 640px;
       overflow: hidden;
+      background: var(--gold-pale);
     }
     .swiper { width: 100%; height: 100%; }
     .swiper-slide img {
@@ -421,13 +433,13 @@
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.45) 100%);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.45) 100%);
       z-index: 10;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
-      padding-bottom: 50px;
+      padding-bottom: 54px;
       color: #fff;
       pointer-events: none;
     }
@@ -457,7 +469,7 @@
       margin: 0 0 60px;
       border: none;
       background: transparent;
-      filter: drop-shadow(0 8px 16px rgba(70, 58, 48, 0.12));
+      filter: drop-shadow(0 4px 10px rgba(70, 58, 48, 0.08));
     }
     .between-photo img {
       display: block;
@@ -746,11 +758,11 @@
 
   <div class="wrapper">
     <div class="hero-container">
-      <div class="swiper torn-bottom">
+      <div class="swiper hero-mask-bottom">
         <div class="swiper-wrapper">
-          <div class="swiper-slide"><img src="photo1.jpg" alt="Wedding 1" onerror="this.style.display='none'"></div>
-          <div class="swiper-slide"><img src="photo2.jpg" alt="Wedding 2" onerror="this.style.display='none'"></div>
-          <div class="swiper-slide"><img src="photo3.jpg" alt="Wedding 3" onerror="this.style.display='none'"></div>
+          <div class="swiper-slide"><img src="photo1.jpg" alt="Wedding 1" onerror="photoFallback(this,'hero')"></div>
+          <div class="swiper-slide"><img src="photo2.jpg" alt="Wedding 2" onerror="photoFallback(this,'hero')"></div>
+          <div class="swiper-slide"><img src="photo3.jpg" alt="Wedding 3" onerror="photoFallback(this,'hero')"></div>
         </div>
       </div>
       <div class="hero-overlay">
