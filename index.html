@@ -47,8 +47,8 @@
     window.PHOTO_FB = {
       card: photoPlaceholder(900, 700, 'INVITATION'),
       hero: photoPlaceholder(960, 1280, 'WEDDING'),
-      between1: photoPlaceholder(960, 720, 'PHOTO 06'),
-      between2: photoPlaceholder(960, 720, 'PHOTO 07')
+      between1: photoPlaceholder(960, 720, 'PHOTO 06-07'),
+      between2: photoPlaceholder(960, 720, 'PHOTO 08-09')
     };
     window.pandaFallback = function (el, kind) {
       el.onerror = null;
@@ -423,8 +423,8 @@
       overflow: hidden;
       background: #ffffff;
     }
-    .swiper { width: 100%; height: 100%; }
-    .swiper-slide img {
+    .hero-swiper { width: 100%; height: 100%; }
+    .hero-swiper .swiper-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -471,7 +471,11 @@
       background: transparent;
       filter: drop-shadow(0 4px 10px rgba(70, 58, 48, 0.08));
     }
-    .between-photo img {
+    .between-swiper {
+      width: 100%;
+      height: 360px;
+    }
+    .between-swiper .swiper-slide img {
       display: block;
       width: 100%;
       height: 360px;
@@ -758,7 +762,7 @@
 
   <div class="wrapper">
     <div class="hero-container">
-      <div class="swiper hero-mask-bottom">
+      <div class="swiper hero-swiper hero-mask-bottom">
         <div class="swiper-wrapper">
           <div class="swiper-slide"><img src="photo2.jpg" alt="Wedding 1" onerror="photoFallback(this,'hero')"></div>
           <div class="swiper-slide"><img src="photo3.jpg" alt="Wedding 2" onerror="photoFallback(this,'hero')"></div>
@@ -819,7 +823,12 @@
     </section>
 
     <div class="between-photo">
-      <img class="torn-both" src="photo6.jpg" alt="Wedding Photo 6" onerror="photoFallback(this,'between1')">
+      <div class="swiper between-swiper torn-both">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><img src="photo6.jpg" alt="Wedding Photo 6" onerror="photoFallback(this,'between1')"></div>
+          <div class="swiper-slide"><img src="photo7.jpg" alt="Wedding Photo 7" onerror="photoFallback(this,'between1')"></div>
+        </div>
+      </div>
     </div>
 
     <section class="section-wrap" style="padding-top: 0;">
@@ -849,7 +858,12 @@
     </section>
 
     <div class="between-photo">
-      <img class="torn-both" src="photo7.jpg" alt="Wedding Photo 7" onerror="photoFallback(this,'between2')">
+      <div class="swiper between-swiper torn-both">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><img src="photo8.jpg" alt="Wedding Photo 8" onerror="photoFallback(this,'between2')"></div>
+          <div class="swiper-slide"><img src="photo9.jpg" alt="Wedding Photo 9" onerror="photoFallback(this,'between2')"></div>
+        </div>
+      </div>
     </div>
 
     <section class="section-wrap" style="padding-top: 0;">
@@ -1019,12 +1033,22 @@
     }
     setTimeout(openInvitation, 4500);
 
-    const swiper = new Swiper('.swiper', {
+    const heroSwiper = new Swiper('.hero-swiper', {
       effect: 'fade',
       autoplay: { delay: 4500, disableOnInteraction: false },
       loop: true,
       fadeEffect: { crossFade: true },
       speed: 1800
+    });
+
+    document.querySelectorAll('.between-swiper').forEach((el, idx) => {
+      new Swiper(el, {
+        effect: 'fade',
+        autoplay: { delay: 3800 + idx * 700, disableOnInteraction: false },
+        loop: true,
+        fadeEffect: { crossFade: true },
+        speed: 1400
+      });
     });
 
     if (typeof AOS !== 'undefined') {
