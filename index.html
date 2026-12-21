@@ -25,6 +25,17 @@
         + '</svg>'
       );
     }
+    function photoPlaceholder(w, h, label) {
+      return uri(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '">'
+        + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+        + '<stop offset="0" stop-color="#f7f3eb"/><stop offset="1" stop-color="#d8c7ae"/>'
+        + '</linearGradient></defs>'
+        + '<rect width="' + w + '" height="' + h + '" fill="url(#g)"/>'
+        + '<text x="' + (w / 2) + '" y="' + (h / 2) + '" text-anchor="middle" font-family="Georgia, serif" font-size="36" letter-spacing="6" fill="#8b7355">' + label + '</text>'
+        + '</svg>'
+      );
+    }
     window.PANDA_FB = {
       groom: pandaBadge('GROOM', '#f7f3eb'),
       bride: pandaBadge('BRIDE', '#fdf4f5'),
@@ -33,10 +44,20 @@
       nikuman: pandaBadge('NIKUMAN', '#f6f2ec'),
       child: pandaBadge('KIDS', '#eaf2f8')
     };
+    window.PHOTO_FB = {
+      card: photoPlaceholder(900, 700, 'INVITATION'),
+      between1: photoPlaceholder(960, 720, 'PHOTO 04'),
+      between2: photoPlaceholder(960, 720, 'PHOTO 05')
+    };
     window.pandaFallback = function (el, kind) {
       el.onerror = null;
       el.style.display = '';
       el.src = window.PANDA_FB[kind] || window.PANDA_FB.groom;
+    };
+    window.photoFallback = function (el, key) {
+      el.onerror = null;
+      el.style.display = '';
+      el.src = window.PHOTO_FB[key] || window.PHOTO_FB.between1;
     };
   })();
   </script>
@@ -49,7 +70,7 @@
 
   <style>
     :root {
-      --bg-color: ##f7f3eb;
+      --bg-color: #c4b198;
       --card-bg: #ffffff;
       --text-main: #3d3b3a;
       --text-sub: #7a7672;
@@ -129,6 +150,7 @@
     .invitation-card-box {
       position: relative;
       z-index: 3;
+      overflow: hidden;
       background: #ffffff;
       border: 2px solid var(--gold-accent);
       border-radius: 16px;
@@ -139,11 +161,37 @@
       content: '';
       position: absolute;
       inset: 6px;
-      border: 1px solid rgba(184, 155, 88, 0.4);
+      border: 1px solid rgba(184, 155, 88, 0.45);
       border-radius: 11px;
       pointer-events: none;
+      z-index: 2;
     }
-
+    .card-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      opacity: 0.45;
+      z-index: 0;
+    }
+    .card-bg-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(247, 243, 235, 0.80) 100%
+      );
+      z-index: 1;
+    }
+    .card-en-sub,
+    .card-main-msg,
+    .card-couple-name {
+      position: relative;
+      z-index: 3;
+    }
     .card-en-sub {
       font-family: 'Alex Brush', cursive;
       font-size: 1.9rem;
@@ -391,6 +439,20 @@
     }
 
     .section-wrap { padding: 60px 24px; }
+    .between-photo {
+      margin: 0 0 60px;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      background: var(--gold-pale);
+    }
+    .between-photo img {
+      display: block;
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+
     .section-en-title {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.9rem;
@@ -623,6 +685,9 @@
       <img class="opening-panda right" src="panda_bride.png" alt="新婦パンダ" onerror="pandaFallback(this,'bride')">
 
       <div class="invitation-card-box">
+        <img class="card-bg-photo" src="photo1.jpg" alt="" onerror="photoFallback(this,'card')">
+        <div class="card-bg-veil"></div>
+
         <div class="card-en-sub">Wedding Invitation</div>
         <div class="card-main-msg">招待状が届きました！</div>
         <div class="card-couple-name">Kyosuke &amp; Aya</div>
@@ -726,6 +791,10 @@
       </p>
     </section>
 
+    <div class="between-photo">
+      <img src="photo4.jpg" alt="Wedding Photo 4" onerror="photoFallback(this,'between1')">
+    </div>
+
     <section class="section-wrap" style="padding-top: 0;">
       <div class="section-en-title">Countdown</div>
       <div class="section-jp-sub">当日まで</div>
@@ -751,6 +820,10 @@
         </div>
       </div>
     </section>
+
+    <div class="between-photo">
+      <img src="photo5.jpg" alt="Wedding Photo 5" onerror="photoFallback(this,'between2')">
+    </div>
 
     <section class="section-wrap" style="padding-top: 0;">
       <div class="section-en-title">Information</div>
