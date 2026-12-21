@@ -47,8 +47,8 @@
     window.PHOTO_FB = {
       card: photoPlaceholder(900, 700, 'INVITATION'),
       hero: photoPlaceholder(960, 1280, 'WEDDING'),
-      between1: photoPlaceholder(960, 720, 'PHOTO 04'),
-      between2: photoPlaceholder(960, 720, 'PHOTO 05')
+      between1: photoPlaceholder(960, 720, 'PHOTO 06'),
+      between2: photoPlaceholder(960, 720, 'PHOTO 07')
     };
     window.pandaFallback = function (el, kind) {
       el.onerror = null;
@@ -421,7 +421,7 @@
       height: 90vh;
       max-height: 640px;
       overflow: hidden;
-      background: #ffffff(--gold-pale);
+      background: #ffffff;
     }
     .swiper { width: 100%; height: 100%; }
     .swiper-slide img {
@@ -760,9 +760,10 @@
     <div class="hero-container">
       <div class="swiper hero-mask-bottom">
         <div class="swiper-wrapper">
-          <div class="swiper-slide"><img src="photo1.jpg" alt="Wedding 1" onerror="photoFallback(this,'hero')"></div>
-          <div class="swiper-slide"><img src="photo2.jpg" alt="Wedding 2" onerror="photoFallback(this,'hero')"></div>
-          <div class="swiper-slide"><img src="photo3.jpg" alt="Wedding 3" onerror="photoFallback(this,'hero')"></div>
+          <div class="swiper-slide"><img src="photo2.jpg" alt="Wedding 1" onerror="photoFallback(this,'hero')"></div>
+          <div class="swiper-slide"><img src="photo3.jpg" alt="Wedding 2" onerror="photoFallback(this,'hero')"></div>
+          <div class="swiper-slide"><img src="photo4.jpg" alt="Wedding 3" onerror="photoFallback(this,'hero')"></div>
+          <div class="swiper-slide"><img src="photo5.jpg" alt="Wedding 5" onerror="photoFallback(this,'hero')"></div>
         </div>
       </div>
       <div class="hero-overlay">
@@ -795,7 +796,7 @@
       <div class="profile-container">
         <div class="profile-item">
           <div class="avatar-wrap">
-            <img src="groom.jpg" alt="新郎 遠藤 恭祐" onerror="this.onerror=null;this.src='photo1.jpg';">
+            <img src="groom.jpg" alt="新郎 遠藤 恭祐" onerror="this.onerror=null;this.src='photo2.jpg';">
           </div>
           <div class="profile-role">GROOM</div>
           <div class="profile-name">遠藤 恭祐</div>
@@ -803,7 +804,7 @@
         </div>
         <div class="profile-item">
           <div class="avatar-wrap">
-            <img src="bride.jpg" alt="新婦 遠藤 彩" onerror="this.onerror=null;this.src='photo2.jpg';">
+            <img src="bride.jpg" alt="新婦 遠藤 彩" onerror="this.onerror=null;this.src='photo3.jpg';">
           </div>
           <div class="profile-role">BRIDE</div>
           <div class="profile-name">遠藤 彩</div>
@@ -818,7 +819,7 @@
     </section>
 
     <div class="between-photo">
-      <img class="torn-both" src="photo4.jpg" alt="Wedding Photo 4" onerror="photoFallback(this,'between1')">
+      <img class="torn-both" src="photo6.jpg" alt="Wedding Photo 6" onerror="photoFallback(this,'between1')">
     </div>
 
     <section class="section-wrap" style="padding-top: 0;">
@@ -848,7 +849,7 @@
     </section>
 
     <div class="between-photo">
-      <img class="torn-both" src="photo5.jpg" alt="Wedding Photo 5" onerror="photoFallback(this,'between2')">
+      <img class="torn-both" src="photo7.jpg" alt="Wedding Photo 7" onerror="photoFallback(this,'between2')">
     </div>
 
     <section class="section-wrap" style="padding-top: 0;">
