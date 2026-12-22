@@ -791,19 +791,19 @@
       text-align: center;
       color: var(--text-main);
     }
-   /* KYOSUKE & AYA のバランス調整（&を中央固定＋余白確保） */
+ /* KYOSUKE & AYA をど真ん中に固定 */
 .hero-title.couple-names {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: baseline;
   column-gap: 10px;
   width: 100%;
-  max-width: 360px; /* 横に広がりすぎないように制限 */
-  padding: 0 20px;
+  max-width: 340px;
+  padding: 0 12px;
   margin-left: auto;
   margin-right: auto;
-  font-size: 1.38rem;     /* 1.65remから少し小さめにしてバランス改善 */
-  letter-spacing: 0.16em; /* 字間を少し詰めて左端へ寄るのを防ぐ */
+  font-size: 1.32rem;
+  letter-spacing: 0.14em;
 }
 .couple-names .name-left {
   text-align: right;
@@ -811,36 +811,35 @@
 }
 .couple-names .name-amp {
   text-align: center;
+  padding: 0 2px;
 }
 .couple-names .name-right {
   text-align: left;
   white-space: nowrap;
 }
 
-/* ヒーローのグレー背景を消して波の下に花写真（photo10.jpg）をピタッと入れる */
+/* ヒーローのグレー帯を花写真でしっかり埋める */
 .hero-container {
   background: transparent;
   z-index: 1;
 }
 .hero-overlay {
-  /* グレーっぽくなる下側のグラデーションを少し薄め・透明寄りにする */
   background: linear-gradient(
     to bottom,
     rgba(228, 227, 223, 0) 0%,
-    rgba(56, 59, 66, 0.12) 60%,
-    rgba(56, 59, 66, 0.35) 100%
+    rgba(56, 59, 66, 0.10) 62%,
+    rgba(56, 59, 66, 0.30) 100%
   );
-  padding-bottom: 58px;
+  padding-bottom: 68px;
 }
 
 .hero-wave-photo {
   position: relative;
   width: 100%;
-  height: 150px;       /* 花写真を見せる高さ */
-  margin-top: -115px;  /* ヒーローの波の下（グレー部分）を完全に花で覆う */
+  height: 225px;       /* 花を見せる縦幅をしっかり確保 */
+  margin-top: -175px;  /* 波の谷間（グレー部分）までしっかり食い込ませる */
   overflow: hidden;
   z-index: 0;
-  /* 下側も波形で切り抜く */
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,0 H600 V88 C525,114 455,78 380,98 C305,118 235,76 160,102 C95,122 45,86 0,96 Z'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0,0 H600 V88 C525,114 455,78 380,98 C305,118 235,76 160,102 C95,122 45,86 0,96 Z'/%3E%3C/svg%3E");
   -webkit-mask-size: 100% 100%;
@@ -852,9 +851,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 45%;
   display: block;
 }
-}
+
   </style>
 </head>
 <body>
