@@ -1112,7 +1112,7 @@
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script>
-    const RSVP_ENDPOINT = '';
+    const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw0n8Nw9Aa76oOGDihqZQBt_rtq5hZdvQ3LEQET3MMw3n7BILLu-PVg-gLtAYfsNcA/exec';
 
     let isOpened = false;
     function openInvitation() {
@@ -1295,14 +1295,13 @@
         message
       };
 
-      try {
+     try {
         if (RSVP_ENDPOINT) {
-          const res = await fetch(RSVP_ENDPOINT, {
+          await fetch(RSVP_ENDPOINT, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            mode: 'no-cors',
             body: JSON.stringify(payload)
           });
-          if (!res.ok) throw new Error('Network error');
         }
         status.textContent = 'ご回答ありがとうございます！送信が完了しました。';
         if (attendance === 'ご出席') {
