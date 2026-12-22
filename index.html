@@ -479,31 +479,41 @@
       padding: 72px 28px;
       overflow: hidden;
     }
+    .invitation-section {
+      min-height: 760px;
+      padding: 72px 24px;
+    }
 
     .invitation-art {
       position: absolute;
-      width: 340px;
-      max-width: 84vw;
-      height: auto;
-      opacity: 0.34;
       pointer-events: none;
       z-index: 0;
       mix-blend-mode: multiply;
-      -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 50%, #000 45%, transparent 92%);
-      mask-image: radial-gradient(ellipse 72% 68% at 50% 50%, #000 45%, transparent 92%);
+      opacity: 0.42;
+      max-width: none;
+      height: auto;
     }
     .invitation-art.left {
-      top: 28px;
-      left: -72px;
+      top: 40px;
+      left: -18%;
+      width: 92%;
       transform: none;
+      -webkit-mask-image: none;
+      mask-image: none;
     }
     .invitation-art.right {
       top: auto;
-      bottom: 84px;
-      right: -72px;
+      bottom: 40px;
+      right: -18%;
+      width: 92%;
       transform: none;
+      -webkit-mask-image: none;
+      mask-image: none;
     }
-    .invitation-content { position: relative; z-index: 1; }
+    .invitation-content {
+      position: relative;
+      z-index: 2;
+    }
 
     .between-photo {
       margin: 0 0 64px;
@@ -557,6 +567,7 @@
       line-height: 2.4;
       margin: 22px 0 36px;
       color: var(--text-main);
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
     }
 
     .profile-container {
@@ -851,7 +862,7 @@
       </div>
     </div>
 
-    <section class="section-wrap">
+    <section class="section-wrap invitation-section">
       <img class="invitation-art left" src="art_groom.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'">
       <img class="invitation-art right" src="art_bride.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'">
 
@@ -1306,3 +1317,4 @@
   </script>
 </body>
 </html>
+```[cite: 10]
